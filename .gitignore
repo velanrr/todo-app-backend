@@ -1,0 +1,17 @@
+# Gradle (root level)
+.gradle/
+
+# Backend
+backend/build/
+backend/error.log
+backend/error.txt
+backend/src/main/resources/application.properties
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# General
+.DS_Store
+*.log
+.env

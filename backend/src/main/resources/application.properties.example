@@ -1,0 +1,7 @@
+spring.datasource.url=jdbc:postgresql://localhost:5433/todo_app?sslmode=disable
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_PASSWORD_HERE
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+server.port=8080
+spring.jackson.serialization.write-dates-as-timestamps=false
