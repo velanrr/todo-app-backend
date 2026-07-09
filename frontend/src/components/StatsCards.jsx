@@ -8,29 +8,16 @@ export default function StatsCards({ todos }) {
   return (
     <div className="stats-row">
       <div className="stat-card">
-        <div className="stat-icon purple">📋</div>
-        <div>
-          <div className="stat-value">{todos.length}</div>
-          <div className="stat-label">Total Tasks</div>
-        </div>
+        <div className="stat-value">{todos.length}</div>
+        <div className="stat-label">Total</div>
       </div>
-
       <div className="stat-card">
-        <div className="stat-icon green">✅</div>
-        <div>
-          <div className="stat-value">{completed.length}</div>
-          <div className="stat-label">Completed</div>
-        </div>
+        <div className="stat-value">{completed.length}</div>
+        <div className="stat-label">Completed</div>
       </div>
-
       <div className="stat-card">
-        <div className="stat-icon red">⚠️</div>
-        <div>
-          <div className="stat-value" style={{ color: overdue.length > 0 ? 'var(--danger)' : 'inherit' }}>
-            {overdue.length}
-          </div>
-          <div className="stat-label">Overdue</div>
-        </div>
+        <div className="stat-value danger">{overdue.length}</div>
+        <div className="stat-label">Overdue</div>
       </div>
     </div>
   );

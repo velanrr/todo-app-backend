@@ -31,9 +31,6 @@ public class TodoService {
         todo.setDescription(updatedTodo.getDescription());
         todo.setCompleted(updatedTodo.isCompleted());
         todo.setDueDate(updatedTodo.getDueDate());
-        todo.setReminderTime(updatedTodo.getReminderTime());
-        todo.setPriority(updatedTodo.getPriority());
-        todo.setCategory(updatedTodo.getCategory());
         return todoRepository.save(todo);
     }
 

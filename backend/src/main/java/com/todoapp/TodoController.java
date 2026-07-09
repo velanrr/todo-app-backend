@@ -20,11 +20,6 @@ public class TodoController {
         return ResponseEntity.ok(todoService.getAllTodos());
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Todo> getTodoById(@PathVariable Long id) {
-        return ResponseEntity.ok(todoService.getTodoById(id));
-    }
-
     @PostMapping
     public ResponseEntity<Todo> createTodo(@Valid @RequestBody Todo todo) {
         return new ResponseEntity<>(todoService.createTodo(todo), HttpStatus.CREATED);

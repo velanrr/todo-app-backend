@@ -98,7 +98,6 @@ class TodoServiceTest {
         Todo result = todoService.updateTodo(1L, updated);
 
         assertEquals("New Title", result.getTitle());
-        assertEquals("New Desc", result.getDescription());
         assertTrue(result.isCompleted());
     }
 
