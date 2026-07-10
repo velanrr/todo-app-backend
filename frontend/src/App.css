@@ -1,6 +1,6 @@
 :root {
   --bg:           #ffffff;
-  --bg-secondary: #efefef;
+  --bg-secondary: #f1f5f9;
   --surface:      #f2f2f2;
   --border:       #e2e2e2;
   --border-strong:#c0c0c0;
@@ -26,7 +26,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: var(--bg);
+  background: #f3f4f6;
 }
 
 .topbar {
@@ -34,32 +34,33 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 32px;
-  height: 56px;
+  height: 80px;
   border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  background: #ffffff;
   position: sticky;
   top: 0;
   z-index: 40;
 }
 
 .topbar-title {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 26px;
+  font-weight: 800;
   color: var(--text-primary);
   letter-spacing: -0.2px;
 }
 
 .add-btn {
-  padding: 7px 16px;
+  padding: 10px 22px;
   background: var(--accent);
   color: #ffffff;
   border: none;
   border-radius: var(--radius);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: background var(--transition);
 }
+
 .add-btn:hover { background: var(--accent-hover); }
 
 .content {
@@ -76,26 +77,29 @@
 }
 
 .stat-card {
-  background: #f6f6f6;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px 24px;
   text-align: center;
   box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
+.stat-card:nth-child(1) { background: #ddd6fe; border-color: #c4b5fd; }
+.stat-card:nth-child(2) { background: #bbf7d0; border-color: #86efac; }
+.stat-card:nth-child(3) { background: #bfdbfe; border-color: #93c5fd; }
 
 .stat-value {
-  font-size: 26px;
+  font-size: 34px;
   font-weight: 800;
-  color: var(--text-primary);
+  color: #111111;
   line-height: 1;
 }
 .stat-value.danger { color: var(--danger); }
 
 .stat-label {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+  margin-top: 6px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -111,36 +115,34 @@
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
-  color: var(--text-secondary);
-  font-size: 15px;
-  font-weight: 500;
+  color: #444444;
+  font-size: 17px;
+  font-weight: 600;
   cursor: pointer;
   transition: color var(--transition), border-color var(--transition);
   margin-bottom: -1px;
 }
-.filter-tab:hover { color: #3d3d3d; }
+.filter-tab:hover { color: #1c1c1c; }
 .filter-tab.active {
-  color: #3d3d3d;
-  border-bottom-color: #3d3d3d;
-  font-weight: 600;
+  color: #1c1c1c;
+  border-bottom-color: #1c1c1c;
+  font-weight: 700;
 }
 
 .task-list {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  gap: 10px;
 }
 
 .task-card {
-  background: #f6f6f6;
-  border-bottom: 1px solid var(--border);
-  transition: background var(--transition);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: background var(--transition), box-shadow var(--transition);
 }
-.task-card:last-child { border-bottom: none; }
-.task-card:hover { background: var(--bg-secondary); }
+.task-card:hover { background: #f9fafb; box-shadow: 0 2px 6px rgba(0,0,0,0.09); }
 .task-card.completed { opacity: 0.55; }
 
 .task-body {
@@ -187,8 +189,8 @@
 .task-text { flex: 1; min-width: 0; }
 
 .task-title {
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.4;
 }
@@ -198,7 +200,7 @@
 }
 
 .task-desc {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-secondary);
   margin-top: 2px;
   line-height: 1.5;
@@ -211,19 +213,28 @@
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
-  opacity: 0;
-  transition: opacity var(--transition);
 }
+
 .task-card:hover .task-actions { opacity: 1; }
 
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
 .task-action-btn {
-  padding: 3px 8px;
-  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--text-secondary);
-  font-size: 11px;
-  font-weight: 500;
+  color: #000000;
   cursor: pointer;
   transition: all var(--transition);
 }
@@ -231,6 +242,9 @@
   border-color: var(--border-strong);
   color: var(--text-primary);
   background: var(--surface);
+}
+.task-action-btn.del {
+  color: #444444;
 }
 .task-action-btn.del:hover {
   border-color: var(--danger);

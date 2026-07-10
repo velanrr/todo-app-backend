@@ -1,3 +1,4 @@
+import { Pencil, Trash2 } from 'lucide-react';
 import { formatDate, isOverdue } from '../utils';
 
 export default function TaskCard({ todo, onEdit, onDelete, onToggle }) {
@@ -25,8 +26,12 @@ export default function TaskCard({ todo, onEdit, onDelete, onToggle }) {
           </div>
 
           <div className="task-actions">
-            <button className="task-action-btn" onClick={() => onEdit(todo)}>Edit</button>
-            <button className="task-action-btn del" onClick={() => onDelete(todo.id)}>Delete</button>
+            <button className="task-action-btn" onClick={() => onEdit(todo)} title="Edit">
+              <Pencil size={15} />
+            </button>
+            <button className="task-action-btn del" onClick={() => onDelete(todo.id)} title="Delete">
+              <Trash2 size={15} />
+            </button>
           </div>
         </div>
 
